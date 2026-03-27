@@ -1,0 +1,22 @@
+<div class="container">
+  <h2>Client Dashboard</h2>
+
+  <table>
+    <tr>
+      <th>Event</th>
+      <th>Status</th>
+      <th>Feedback</th>
+    </tr>
+    <tr *ngFor="let event of events">
+      <td>{{ event.title }}</td>
+      <td>{{ event.status }}</td>
+      <td>
+        <input #fb placeholder="Your feedback">
+        <button class="btn-primary"
+          (click)="provideFeedback(event.id, fb.value)">
+          Submit
+        </button>
+      </td>
+    </tr>
+  </table>
+</div>

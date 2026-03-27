@@ -1,0 +1,37 @@
+<div class="container">
+  <h2>Planner Dashboard</h2>
+
+  <!-- Create Event -->
+  <h3>Create Event</h3>
+  <input placeholder="Title" [(ngModel)]="newEvent.title">
+  <input placeholder="Location" [(ngModel)]="newEvent.location">
+  <input type="datetime-local" [(ngModel)]="newEvent.date">
+  <input placeholder="Status" [(ngModel)]="newEvent.status">
+  <textarea placeholder="Description" [(ngModel)]="newEvent.description"></textarea>
+  <button class="btn-success" (click)="createEvent()">Create Event</button>
+
+  <!-- Events List -->
+  <h3>Events</h3>
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Location</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+    <tr *ngFor="let event of events">
+      <td>{{ event.title }}</td>
+      <td>{{ event.location }}</td>
+      <td>{{ event.status }}</td>
+      <td class="action-btns">
+        <button class="btn-warning" (click)="selectedEvent = event">Edit</button>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Create Task -->
+  <h3>Create Task</h3>
+  <input placeholder="Task Description" [(ngModel)]="newTask.description">
+  <input placeholder="Status" [(ngModel)]="newTask.status">
+  <button class="btn-primary" (click)="createTask()">Create Task</button>
+</div>

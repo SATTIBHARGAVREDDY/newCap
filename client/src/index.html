@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PlannerApp</title>
+  /
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>
+    (function() {
+      var baseElement = document.querySelector('base');
+      if (baseElement) {
+        const pathname = window.location.pathname;
+        const match = pathname.match(/^(.*?\/5000\/)/);
+        baseElement.setAttribute('href', match ? match[0] : '/');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

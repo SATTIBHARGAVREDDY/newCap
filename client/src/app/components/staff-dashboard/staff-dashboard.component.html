@@ -1,0 +1,12 @@
+<input type="text" [(ngModel)]="staffId">
+<button class="btn-primary" (click)="getTasks()">Load Tasks</button>
+
+<table>
+  <tr *ngFor="let task of tasks">
+    <td>{{ task.description }}</td>
+    <td>{{ task.status }}</td>
+    <td>
+      <button (click)="updateTaskStatus('1', 'Completed')">Update</button>
+    </td>
+  </tr>
+</table>
