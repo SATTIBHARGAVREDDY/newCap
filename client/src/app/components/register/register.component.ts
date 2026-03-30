@@ -1,30 +1,67 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-import { User } from '../../models/user.model';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './register.component.html'
 })
 export class RegisterComponent {
 
-  user: User = {
-    username: '',
-    email: '',
-    password: '',
-    role: ''
-  };
+  registerForm: FormGroup;
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router
+  ) {
+    this.registerForm = this.fb.group({
+      username: ['', [
+        Validators.required,
+        Validators.minLength(5)
+      ]],
+
+      email: ['', [
+        Validators.required,
+        Validators.email
+      ]],
+
+      password: ['', [
+        Validators.required,
+        Validators.pattern(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+        )
+      ]],
+
+      role: ['', Validators.required]
+    });
+  }
 
   register(): void {
-    this.authService.register(this.user).subscribe(() => {
-      this.router.navigate(['/login']);
+
+    if (this.registerForm.invalid) {
+      alert('Please enter valid registration details');
+      return;
+    }
+
+    this.authService.register(this.registerForm.value).subscribe({
+      next: () => {
+        alert('✅ Registration successful');
+        this.router.navigate(['/login']);
+      },
+      error: (err) => {
+        console.error(err);
+        alert('❌ Registration failed');
+      }
     });
   }
 }

@@ -14,6 +14,7 @@ export interface User {
 export interface Credentials {
   username: string;
   password: string;
+  // role:string;
 }
 
 export interface AuthResponse {

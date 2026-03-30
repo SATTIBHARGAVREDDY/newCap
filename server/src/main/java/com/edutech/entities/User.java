@@ -1,14 +1,10 @@
+// ================= ENTITY =================
 package com.edutech.entities;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
 import javax.persistence.*;
-import javax.persistence.Table;
 
 @Entity
-@Table(name = "users")   // ✅ CRITICAL FIX
+@Table(name = "users")
 @Inheritance(strategy = InheritanceType.JOINED)
 public class User {
 
@@ -16,9 +12,15 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true)
     private String username;
+
     private String email;
+
+    @Column(nullable = false)
     private String password;
+
+    @Column(nullable = false)
     private String role;
 
     public User() {}
@@ -38,3 +40,4 @@ public class User {
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
 }
+

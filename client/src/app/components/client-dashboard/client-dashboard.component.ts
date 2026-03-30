@@ -26,6 +26,13 @@ export class ClientDashboardComponent implements OnInit {
   }
 
   provideFeedback(eventId: any, feedback: string): void {
-    this.clientService.provideFeedback(eventId, feedback).subscribe();
+    if (!feedback) {
+      return;
+    }
+
+    this.clientService.provideFeedback(eventId, feedback).subscribe(() => {
+      alert('Feedback submitted successfully');
+      this.getEvents();   // ✅ FIXED
+    });
   }
 }

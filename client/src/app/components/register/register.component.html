@@ -1,38 +1,60 @@
-<div class="container">
-  <h2>Register</h2>
+<h2>Register</h2>
 
-  <form (ngSubmit)="register()">
-    <label>Username</label>
-    <input
-      type="text"
-      [(ngModel)]="user.username"
-      name="username"
-      required
-    />
+<form [formGroup]="registerForm" (ngSubmit)="register()">
 
-    <label>Email</label>
-    <input
-      type="email"
-      [(ngModel)]="user.email"
-      name="email"
-      required
-    />
+  <input
+    type="text"
+    placeholder="Username"
+    formControlName="username"
+  />
 
-    <label>Password</label>
-    <input
-      type="password"
-      [(ngModel)]="user.password"
-      name="password"
-      required
-    />
+  <div *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid">
+    <small>Username must be at least 5 characters</small>
+  </div>
 
-    <label>Role</label>
-    <select [(ngModel)]="user.role" name="role" required>
-      <option value="PLANNER">Planner</option>
-      <option value="STAFF">Staff</option>
-      <option value="CLIENT">Client</option>
-    </select>
+  <input
+    type="email"
+    placeholder="Email"
+    formControlName="email"
+  />
 
-    <button type="submit">Register</button>
-  </form>
-</div>
+  <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+    <small>Enter a valid email</small>
+  </div>
+
+  <input
+    type="password"
+    placeholder="Password"
+    formControlName="password"
+  />
+
+  <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+    <small>
+      Password must have uppercase, lowercase, number, and special character
+    </small>
+  </div>
+
+  <select formControlName="role">
+    <option value="">Select Role</option>
+    <option value="PLANNER">Planner</option>
+    <option value="STAFF">Staff</option>
+    <option value="CLIENT">Client</option>
+  </select>
+
+  <div *ngIf="registerForm.get('role')?.touched && registerForm.get('role')?.invalid">
+    <small>Role is required</small>
+  </div>
+
+  <br><br>
+
+  <button type="submit" [disabled]="registerForm.invalid">
+    Register
+  </button>
+
+</form>
+
+<p>Already have an account?</p>
+
+<button routerLink="/login">
+  Login
+</button>

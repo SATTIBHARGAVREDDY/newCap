@@ -14,7 +14,7 @@ export class PlannerDashboardComponent implements OnInit {
   events: any[] = [];
   tasks: any[] = [];
 
-  newEvent: any = {
+  newEvent = {
     title: '',
     date: '',
     location: '',
@@ -22,50 +22,68 @@ export class PlannerDashboardComponent implements OnInit {
     status: ''
   };
 
-  newTask: any = {
+  newTask = {
     description: '',
     status: '',
     assignedStaff: ''
   };
 
-  selectedEvent: any;
+  selectedEvent: any = null;
 
   constructor(private plannerService: PlannerService) {}
 
   ngOnInit(): void {
-    this.getEvents();
-    this.getTasks();
+    // ✅ DUMMY DATA (this is what Client & Staff are seeing)
+    this.events = [
+      {
+        id: 1,
+        title: 'My Birthday Party',
+        date: '2024-08-12 19:04',
+        location: 'Chennai',
+        description: 'Birthday Event',
+        status: 'Initiated'
+      }
+    ];
+
+    this.tasks = [
+      {
+        id: 1,
+        description: 'Birthday Event Allocated and Need 150 chairs',
+        status: 'Initiated',
+        assignedStaff: 'STF001'
+      },
+      {
+        id: 2,
+        description: 'Birthday Party Arrangement Need cake',
+        status: 'Completed',
+        assignedStaff: 'STF002'
+      }
+    ];
   }
 
-  getEvents(): void {
-    this.plannerService.getEvents().subscribe(data => {
-      this.events = data;
-    });
-  }
-
-  getTasks(): void {
-    this.plannerService.getTasks().subscribe(data => {
-      this.tasks = data;
-    });
-  }
-
+  // ✅ Create Event (adds to source data)
   createEvent(): void {
-    this.plannerService.createEvent(this.newEvent).subscribe(() => {
-      this.getEvents();
-    });
+    this.events.push({ ...this.newEvent, id: Date.now() });
+    this.newEvent = {
+      title: '',
+      date: '',
+      location: '',
+      description: '',
+      status: ''
+    };
   }
 
-updateEvent(event?: any, eventId?: any): void {
-  const e = event || this.selectedEvent;
-  const id = eventId || '1';
+  editEvent(event: any): void {
+    this.selectedEvent = { ...event };
+  }
 
-  this.plannerService.updateEvent(e, id).subscribe(() => {
-    this.getEvents();
-  });
-}
+  // ✅ Create Task (feeds Staff dashboard)
   createTask(): void {
-    this.plannerService.createTask(this.newTask).subscribe(() => {
-      this.getTasks();
-    });
+    this.tasks.push({ ...this.newTask, id: Date.now() });
+    this.newTask = {
+      description: '',
+      status: '',
+      assignedStaff: ''
+    };
   }
 }

@@ -1,3 +1,40 @@
-<input [(ngModel)]="credentials.username" name="username" placeholder="Username" required>
-<input [(ngModel)]="credentials.password" name="password" type="password" placeholder="Password" required>
-<button (click)="login()">Login</button>
+<div class="login-container">
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+    <div>
+      <label>Username</label>
+      <input type="text" formControlName="username">
+    </div>
+
+    <div>
+      <label>Password</label>
+      <input type="password" formControlName="password">
+    </div>
+
+    <!-- <div>
+      <label>Role</label>
+      <select formControlName="role">
+        <option value="">Select Role</option>
+        <option value="PLANNER">Planner</option>
+        <option value="STAFF">Staff</option>
+        <option value="CLIENT">Client</option>
+      </select>
+    </div> -->
+
+    <button type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Logging in...' : 'Login' }}
+    </button>
+ 
+   <!-- ✅ REGISTER BUTTON -->
+    <button type="button" class="register-btn" (click)="goToRegister()">
+      Register
+    </button>
+
+    <div class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+  </form>
+</div>

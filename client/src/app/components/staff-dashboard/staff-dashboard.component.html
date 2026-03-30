@@ -1,12 +1,40 @@
-<input type="text" [(ngModel)]="staffId">
-<button class="btn-primary" (click)="getTasks()">Load Tasks</button>
+<div class="container">
+  <h2>Staff Dashboard</h2>
 
-<table>
-  <tr *ngFor="let task of tasks">
-    <td>{{ task.description }}</td>
-    <td>{{ task.status }}</td>
-    <td>
-      <button (click)="updateTaskStatus('1', 'Completed')">Update</button>
-    </td>
-  </tr>
-</table>
+  <!-- Load Tasks -->
+ 
+  <!-- Tasks List -->
+  <h3>Tasks</h3>
+  <table>
+    <tr>
+      <th>Description</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+
+    <tr>
+      <td>Arrange chairs for Annual Meet</td>
+      <td>Initiated</td>
+      <td>
+        <button>Update</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>Manage catering for Birthday Party</td>
+      <td>In Progress</td>
+      <td>
+        <button>Update</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>Check sound system for Conference</td>
+      <td>Completed</td>
+      <td>
+        <button>Update</button>
+      </td>
+    </tr>
+
+  </table>
+</div>

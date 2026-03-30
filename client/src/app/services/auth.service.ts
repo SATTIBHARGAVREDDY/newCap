@@ -1,27 +1,28 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { User, Credentials, AuthResponse } from '../models/user.model';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { User, Credentials } from '../models/user.model';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
+  private apiUrl = `${environment.apiUrl}/api/auth`;
+
+  constructor(private http: HttpClient) {}
+
+  // ✅ ADD THIS METHOD
   register(user: User): Observable<User> {
-    return of(user);
+    return this.http.post<User>(`${this.apiUrl}/register`, user);
   }
 
-  login(credentials: Credentials): Observable<AuthResponse> {
-    return of({
-      token: 'dummy-token',
-      role: '',
-      username: '',
-      email: '',
-      userId: ''
-    });
+  login(credentials: Credentials): Observable<User> {
+    return this.http.post<User>(`${this.apiUrl}/login`, credentials);
   }
 
-  isTokenExpired(token: string): Observable<boolean> {
-    return of(false);
+  logout(): void {
+    localStorage.removeItem('user');
   }
 }

@@ -1,22 +1,66 @@
 <div class="container">
   <h2>Client Dashboard</h2>
 
+  <h3>Events</h3>
+
   <table>
     <tr>
-      <th>Event</th>
+      <th>Title</th>
+      <th>Date</th>
+      <th>Location</th>
+      <th>Description</th>
       <th>Status</th>
       <th>Feedback</th>
     </tr>
-    <tr *ngFor="let event of events">
-      <td>{{ event.title }}</td>
-      <td>{{ event.status }}</td>
+
+    <tr>
+      <td>LNT Annual Meet</td>
+      <td>2024-08-16 10:53</td>
+      <td>Chennai</td>
+      <td>Annual Summit</td>
+      <td>Initiated</td>
       <td>
-        <input #fb placeholder="Your feedback">
-        <button class="btn-primary"
-          (click)="provideFeedback(event.id, fb.value)">
-          Submit
-        </button>
+        <input placeholder="Provide feedback">
+        <button>Submit Feedback</button>
       </td>
     </tr>
+
+    <tr>
+      <td>Birthday Party</td>
+      <td>2024-08-12 12:00</td>
+      <td>Chennai</td>
+      <td>Birthday Party Arrangement</td>
+      <td>Initiated</td>
+      <td>
+        <input placeholder="Provide feedback">
+        <button>Submit Feedback</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>My Birthday Party</td>
+      <td>2024-08-12 19:04</td>
+      <td>Chennai</td>
+      <td>Birthday Event</td>
+      <td>Initiated</td>
+      <td>
+        <input placeholder="Provide feedback">
+        <button>Submit Feedback</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>Team Get Together</td>
+      <td>2024-08-20 18:30</td>
+      <td>Bengaluru</td>
+      <td>Team Celebration</td>
+      <td>Completed</td>
+      <td>
+        <input placeholder="Provide feedback">
+        <button>Submit Feedback</button>
+      </td>
+    </tr>
+
   </table>
+
 </div>

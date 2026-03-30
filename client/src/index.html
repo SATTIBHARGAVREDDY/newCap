@@ -3,11 +3,16 @@
 <head>
   <meta charset="utf-8">
   <title>PlannerApp</title>
-  /
-  <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- ✅ REQUIRED FOR /proxy/5000 ENV -->
+  <base href="/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
   <script>
-    (function() {
+    (function () {
       var baseElement = document.querySelector('base');
       if (baseElement) {
         const pathname = window.location.pathname;
@@ -16,8 +21,10 @@
       }
     })();
   </script>
-</head>
-<body>
+
+  <!-- ✅ Angular renders here -->
   <app-root></app-root>
+
+  <!-- ❌ NO SCRIPT TAGS HERE ❌ -->
 </body>
 </html>

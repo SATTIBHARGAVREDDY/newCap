@@ -1,15 +1,26 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class ClientService {
 
+  private baseUrl = `${environment.apiUrl}/api/client`;
+
+  constructor(private http: HttpClient) {}
+
   getEvents(): Observable<any[]> {
-    return of([]);
+    return this.http.get<any[]>(`${this.baseUrl}/events`);
   }
 
-  // ✅ MUST accept string
-  provideFeedback(eventId: string, feedback: string): Observable<any> {
-    return of({});
+  // ✅ RENAMED METHOD
+  provideFeedback(eventId: number, feedback: string): Observable<any> {
+    return this.http.post(`${this.baseUrl}/feedback`, {
+      eventId,
+      feedback
+    });
   }
 }

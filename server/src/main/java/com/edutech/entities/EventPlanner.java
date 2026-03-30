@@ -8,6 +8,4 @@ import javax.persistence.Table;
 public class EventPlanner extends User
 {
 
-
-    // write the code here
 }
