@@ -1,39 +1,189 @@
-/* Optional custom styles */
-.card {
-  border: 1px solid #ddd;
-  border-radius: 8px;
+/* ---------------------------------------------------
+   FULL SCREEN BACKGROUND
+----------------------------------------------------*/
+.login-wrapper {
+  height: 100vh;
+  width: 100vw;
+  background: #0b0f19;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
 }
 
-.card-header {
-  background-color: #007bff;
-  color: white;
-  border-bottom: 1px solid #ddd;
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
+/* ---------------------------------------------------
+   GLOWING BACKGROUND CIRCLES
+----------------------------------------------------*/
+.glow-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: float 8s infinite ease-in-out alternate;
 }
 
-.card-body {
-  padding: 2rem;
+.glow1 {
+  width: 260px;
+  height: 260px;
+  background: #00eaff;
+  top: -40px;
+  left: -40px;
 }
 
-.btn-primary {
-  background-color: #007bff;
-  border-color: #007bff;
+.glow2 {
+  width: 300px;
+  height: 300px;
+  background: #ff00f7;
+  bottom: 0;
+  right: 0;
+  animation-delay: 1.3s;
 }
 
-.btn-primary:hover {
-  background-color: #0056b3;
-  border-color: #004085;
+.glow3 {
+  width: 200px;
+  height: 200px;
+  background: #007bff;
+  top: 60%;
+  left: 70%;
+  animation-delay: 2.5s;
 }
 
-.card-footer p {
-  margin-bottom: 0;
+@keyframes float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-25px); }
 }
 
-.card-footer a {
-  color: #007bff;
+/* ---------------------------------------------------
+   COMPACT & INTERACTIVE CARD BOX
+----------------------------------------------------*/
+.login-card {
+  width: 320px;                 /* Smaller width */
+  padding: 20px 22px;           /* Reduced padding */
+  background: rgba(20, 25, 40, 0.85);
+  border-radius: 14px;
+  box-shadow: 0 0 18px rgba(0, 217, 255, 0.2);
+  backdrop-filter: blur(12px);
+  z-index: 10;
+  animation: slideUp 0.7s ease;
+  transform: translateY(0);
+  transition: transform 0.2s ease;
 }
 
-.card-footer a:hover {
-  color: #0056b3;
+.login-card:hover {
+  transform: translateY(-4px);   /* Light hover effect */
+}
+
+/* ---------------------------------------------------
+   TITLES
+----------------------------------------------------*/
+.title {
+  text-align: center;
+  color: #ffffff;
+  font-size: 22px;              /* Smaller */
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+
+.subtitle {
+  text-align: center;
+  color: #b9b9b9;
+  font-size: 13px;
+  margin-bottom: 15px;          /* Reduced */
+}
+
+/* ---------------------------------------------------
+   INPUT FIELDS
+----------------------------------------------------*/
+.input-group {
+  margin-bottom: 10px;          /* Smaller spacing */
+}
+
+label {
+  display: block;
+  color: #b8c1ec;
+  margin-bottom: 5px;
+  font-size: 13px;              /* More compact */
+}
+
+input,
+select {
+  width: 90%;
+  padding: 10px;                 /* Reduced height */
+  border-radius: 6px;
+  border: 1.5px solid #555;
+  background: #151a25;
+  color: #e3e6f9;
+  font-size: 14px;               /* Slightly smaller */
+  transition: 0.3s ease;
+}
+
+input::placeholder {
+  color: #8b8b8b;
+}
+
+input:focus,
+select:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 6px #00eaff;
+  background: #1b2233;
+}
+
+small {
+  color: #ff4d4d;
+  font-size: 11px;
+  margin-top: 3px;
+  display: block;
+}
+
+/* ---------------------------------------------------
+   BUTTONS
+----------------------------------------------------*/
+.btn-login {
+  width: 100%;
+  padding: 10px;                /* Smaller height */
+  background: linear-gradient(135deg, #00eaff, #007bff);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s ease;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+}
+
+.btn-register {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  background: transparent;
+  color: #00eaff;
+  border: 2px solid #00eaff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.btn-register:hover {
+  background: #00eaff;
+  color: #000;
+  transform: translateY(-2px);
+}
+
+/* ---------------------------------------------------
+   CARD ENTRANCE ANIMATION
+----------------------------------------------------*/
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

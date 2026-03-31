@@ -1,60 +1,63 @@
-<h2>Register</h2>
+<div class="login-wrapper">
 
-<form [formGroup]="registerForm" (ngSubmit)="register()">
+  <!-- Neon glowing circles -->
+  <div class="glow-circle glow1"></div>
+  <div class="glow-circle glow2"></div>
+  <div class="glow-circle glow3"></div>
 
-  <input
-    type="text"
-    placeholder="Username"
-    formControlName="username"
-  />
+  <div class="login-card">
 
-  <div *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid">
-    <small>Username must be at least 5 characters</small>
+    <h2 class="title">Create Account</h2>
+    <p class="subtitle">Register to continue</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" placeholder="Enter username" formControlName="username">
+        <small *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid">
+          Username must be at least 5 characters
+        </small>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="Enter email" formControlName="email">
+        <small *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+          Enter a valid email
+        </small>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" placeholder="Enter password" formControlName="password">
+        <small *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+          Must contain uppercase, lowercase, number & special character
+        </small>
+      </div>
+
+      <div class="input-group">
+        <label>Select Role</label>
+        <select formControlName="role">
+          <option value="">Select Role</option>
+          <option value="PLANNER">Planner</option>
+          <option value="STAFF">Staff</option>
+          <option value="CLIENT">Client</option>
+        </select>
+        <small *ngIf="registerForm.get('role')?.touched && registerForm.get('role')?.invalid">
+          Role is required
+        </small>
+      </div>
+
+      <button class="btn-login" type="submit" [disabled]="registerForm.invalid">
+        Register
+      </button>
+
+      <button class="btn-register" routerLink="/login">
+        Already have an account? Login
+      </button>
+
+    </form>
+
   </div>
-
-  <input
-    type="email"
-    placeholder="Email"
-    formControlName="email"
-  />
-
-  <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
-    <small>Enter a valid email</small>
-  </div>
-
-  <input
-    type="password"
-    placeholder="Password"
-    formControlName="password"
-  />
-
-  <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
-    <small>
-      Password must have uppercase, lowercase, number, and special character
-    </small>
-  </div>
-
-  <select formControlName="role">
-    <option value="">Select Role</option>
-    <option value="PLANNER">Planner</option>
-    <option value="STAFF">Staff</option>
-    <option value="CLIENT">Client</option>
-  </select>
-
-  <div *ngIf="registerForm.get('role')?.touched && registerForm.get('role')?.invalid">
-    <small>Role is required</small>
-  </div>
-
-  <br><br>
-
-  <button type="submit" [disabled]="registerForm.invalid">
-    Register
-  </button>
-
-</form>
-
-<p>Already have an account?</p>
-
-<button routerLink="/login">
-  Login
-</button>
+</div>

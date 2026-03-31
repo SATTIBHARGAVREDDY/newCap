@@ -1,0 +1,193 @@
+/* =======================
+   MAIN LAYOUT GRID
+======================= */
+.dashboard-wrapper {
+  display: grid;
+  grid-template-columns: 230px auto;
+  grid-template-rows: 60px auto;
+  height: 100vh;
+  background: #0b0f19;
+  color: #fff;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* =======================
+   NAVBAR
+======================= */
+.navbar {
+  grid-column: 1 / -1;
+  background: #131828;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 12px rgba(0,0,0,0.5);
+}
+
+.navbar h1 {
+  font-size: 22px;
+  color: #00eaff;
+  text-shadow: 0 0 8px rgba(0,234,255,0.5);
+}
+
+.user-info {
+  opacity: 0.8;
+  font-size: 15px;
+}
+
+/* =======================
+   SIDEBAR
+======================= */
+.sidebar {
+  background: #111526;
+  padding-top: 20px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 14px 20px;
+  margin: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.25s;
+  font-size: 15px;
+}
+
+.sidebar li:hover {
+  background: rgba(0, 217, 255, 0.25);
+  transform: translateX(4px);
+}
+
+.sidebar li.active {
+  background: rgba(0, 217, 255, 0.4);
+  border-left: 4px solid #00eaff;
+  font-weight: bold;
+}
+
+/* =======================
+   MAIN CONTENT AREA
+======================= */
+.dashboard-content {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.dashboard-content h2 {
+  font-size: 24px;
+  margin-bottom: 18px;
+  color: #00eaff;
+  text-shadow: 0 0 8px rgba(0,234,255,0.6);
+}
+
+/* =======================
+   TABLE DESIGN
+======================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(20,25,40,0.7);
+  border-radius: 10px;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+
+thead th {
+  padding: 12px;
+  background: #1c2236;
+  font-size: 14px;
+  color: #00eaff;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  text-align: left;
+}
+
+tbody td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+  transition: 0.2s ease-in-out;
+}
+
+/* =======================
+   STATUS TAG COLORS
+======================= */
+.tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.tag.initiated {
+  background: rgba(0,174,255,0.25);
+  border: 1px solid #00aeff;
+}
+
+.tag.progress {
+  background: rgba(255,165,0,0.25);
+  border: 1px solid #ffa500;
+}
+
+.tag.completed {
+  background: rgba(0,255,128,0.25);
+  border: 1px solid #00ff80;
+}
+
+/* =======================
+   ACTION BUTTON + SELECT
+======================= */
+.update-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.update-cell select {
+  padding: 8px;
+  border-radius: 6px;
+  background: #121829;
+  border: 1px solid #444;
+  color: #eee;
+  cursor: pointer;
+  width: 120px;
+}
+
+.update-cell select:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 6px #00eaff;
+}
+
+.update-cell button {
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #00eaff, #007bff);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #000;
+  font-weight: bold;
+  transition: 0.25s ease;
+}
+
+.update-cell button:hover {
+  transform: translateY(-2px);
+}
+
+/* =======================
+   SCROLLBAR
+======================= */
+.dashboard-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard-content::-webkit-scrollbar-thumb {
+  background: #007bff;
+  border-radius: 4px;
+}

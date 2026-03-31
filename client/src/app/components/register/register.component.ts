@@ -13,7 +13,8 @@ import { AuthService } from '../../services/auth.service';
   selector: 'app-register',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
-  templateUrl: './register.component.html'
+  templateUrl: './register.component.html',
+  styleUrls:['./register.component.css'],
 })
 export class RegisterComponent {
 
@@ -45,23 +46,29 @@ export class RegisterComponent {
       role: ['', Validators.required]
     });
   }
+register(): void {
 
-  register(): void {
+  if (this.registerForm.invalid) {
+    alert('Please enter valid registration details');
+    return;
+  }
 
-    if (this.registerForm.invalid) {
-      alert('Please enter valid registration details');
-      return;
-    }
+  this.authService.register(this.registerForm.value).subscribe({
+    next: () => {
+      alert('✅ Registration successful');
+      this.router.navigate(['/login']);
+    },
+  error: (err) => {
 
-    this.authService.register(this.registerForm.value).subscribe({
-      next: () => {
-        alert('✅ Registration successful');
-        this.router.navigate(['/login']);
-      },
-      error: (err) => {
-        console.error(err);
-        alert('❌ Registration failed');
-      }
-    });
+  console.log("BACKEND ERROR:", err);
+
+  const backendMsg = err?.error?.message;   // <-- THIS IS THE FIX
+
+  if (backendMsg === "Username already exists! Try another username.") {
+    alert("❌ Username already exists. Please try another.");
+  } else {
+    alert("❌ Registration failed. Try again.");
   }
 }
+});
+}}

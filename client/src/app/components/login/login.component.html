@@ -1,40 +1,40 @@
-<div class="login-container">
-  <h2>Login</h2>
+<div class="login-wrapper">
 
-  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+  <!-- background animated lights -->
+  <div class="glow-circle glow1"></div>
+  <div class="glow-circle glow2"></div>
+  <div class="glow-circle glow3"></div>
 
-    <div>
-      <label>Username</label>
-      <input type="text" formControlName="username">
-    </div>
+  <div class="login-card animate">
+    <h2 class="title">Welcome Back</h2>
+    <p class="subtitle">Log in to your account</p>
 
-    <div>
-      <label>Password</label>
-      <input type="password" formControlName="password">
-    </div>
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
 
-    <!-- <div>
-      <label>Role</label>
-      <select formControlName="role">
-        <option value="">Select Role</option>
-        <option value="PLANNER">Planner</option>
-        <option value="STAFF">Staff</option>
-        <option value="CLIENT">Client</option>
-      </select>
-    </div> -->
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" formControlName="username" placeholder="Enter username">
+      </div>
 
-    <button type="submit" [disabled]="isSubmitting">
-      {{ isSubmitting ? 'Logging in...' : 'Login' }}
-    </button>
- 
-   <!-- ✅ REGISTER BUTTON -->
-    <button type="button" class="register-btn" (click)="goToRegister()">
-      Register
-    </button>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="Enter password">
+      </div>
 
-    <div class="error" *ngIf="errorMessage">
-      {{ errorMessage }}
-    </div>
+      <button class="btn-login" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Logging in…' : 'Login' }}
+      </button>
 
-  </form>
+      <button class="btn-register" type="button" (click)="goToRegister()">
+        Create Account
+      </button>
+
+      <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+    </form>
+
+  </div>
+
 </div>

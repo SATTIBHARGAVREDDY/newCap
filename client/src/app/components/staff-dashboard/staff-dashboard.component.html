@@ -1,40 +1,68 @@
-<div class="container">
-  <h2>Staff Dashboard</h2>
+<div class="dashboard-wrapper">
 
-  <!-- Load Tasks -->
- 
-  <!-- Tasks List -->
-  <h3>Tasks</h3>
-  <table>
-    <tr>
-      <th>Description</th>
-      <th>Status</th>
-      <th>Actions</th>
-    </tr>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <h1>Staff Dashboard</h1>
+    <div class="user-info">Welcome Staff</div>
+  </header>
 
-    <tr>
-      <td>Arrange chairs for Annual Meet</td>
-      <td>Initiated</td>
-      <td>
-        <button>Update</button>
-      </td>
-    </tr>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <ul>
+      <li class="active">Tasks</li>
+      <li (click)="logout()">Logout</li>
+    </ul>
+  </aside>
 
-    <tr>
-      <td>Manage catering for Birthday Party</td>
-      <td>In Progress</td>
-      <td>
-        <button>Update</button>
-      </td>
-    </tr>
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-content">
 
-    <tr>
-      <td>Check sound system for Conference</td>
-      <td>Completed</td>
-      <td>
-        <button>Update</button>
-      </td>
-    </tr>
+    <h2>Your Assigned Tasks</h2>
 
-  </table>
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Update</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let task of tasks">
+
+          <!-- DESCRIPTION -->
+          <td>{{ task.description }}</td>
+
+          <!-- STATUS WITH COLOR TAG -->
+          <td>
+            <span
+              class="tag"
+              [class.initiated]="task.status === 'Initiated'"
+              [class.progress]="task.status === 'In Progress'"
+              [class.completed]="task.status === 'Completed'"
+            >
+              {{ task.status }}
+            </span>
+          </td>
+
+          <!-- UPDATE DROPDOWN -->
+          <td class="update-cell">
+            <select #statusSelect>
+              <option value="Initiated">Initiated</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+
+            <button (click)="updateTaskStatus(task.id, statusSelect.value)">
+              Update
+            </button>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+
 </div>

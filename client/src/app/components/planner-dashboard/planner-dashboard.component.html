@@ -1,65 +1,110 @@
-<div class="container">
+<div class="dashboard-wrapper">
 
-  <h2>Planner Dashboard</h2>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <h1>Planner Dashboard</h1>
+    <div class="user-info">Welcome Planner</div>
+  </header>
 
-  <!-- ================= CREATE EVENT ================= -->
-  <h3>Create Event</h3>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <ul>
+      <li [class.active]="activeSection === 'events'" (click)="setSection('events')">Events</li>
+      <li [class.active]="activeSection === 'createEvent'" (click)="setSection('createEvent')">Create Event</li>
+      <li [class.active]="activeSection === 'createTask'" (click)="setSection('createTask')">Create Task</li>
+      <li [class.active]="activeSection === 'tasks'" (click)="setSection('tasks')">Tasks</li>
+      <li (click)="logout()">Logout</li>
+    </ul>
+  </aside>
 
-  <input placeholder="Title" [(ngModel)]="newEvent.title">
-  <input placeholder="Location" [(ngModel)]="newEvent.location">
-  <input type="datetime-local" [(ngModel)]="newEvent.date">
-  <input placeholder="Status" [(ngModel)]="newEvent.status">
-  <textarea placeholder="Description" [(ngModel)]="newEvent.description"></textarea>
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-content">
 
-  <button (click)="createEvent()">Create Event</button>
+    <!-- ================= CREATE EVENT ================= -->
+    <section class="section-box" *ngIf="activeSection === 'createEvent'">
+      <h2>Create Event</h2>
 
-  <!-- ================= EVENTS LIST ================= -->
-  <h3>Event List</h3>
+      <div class="form-grid">
+        <input placeholder="Title" [(ngModel)]="newEvent.title">
+        <input placeholder="Location" [(ngModel)]="newEvent.location">
+        <input type="datetime-local" [(ngModel)]="newEvent.date">
+        <input placeholder="Status" [(ngModel)]="newEvent.status">
+        <textarea placeholder="Description" [(ngModel)]="newEvent.description"></textarea>
+      </div>
 
-  <table>
-    <tr>
-      <th>Title</th>
-      <th>Date</th>
-      <th>Location</th>
-      <th>Status</th>
-      <th>Actions</th>
-    </tr>
+      <button class="btn-primary" (click)="createEvent()">Create Event</button>
+    </section>
 
-    <tr *ngFor="let event of events">
-      <td>{{ event.title }}</td>
-      <td>{{ event.date }}</td>
-      <td>{{ event.location }}</td>
-      <td>{{ event.status }}</td>
-      <td>
-        <button (click)="editEvent(event)">Edit</button>
-      </td>
-    </tr>
-  </table>
+    <!-- ================= EVENT LIST ================= -->
+    <section class="section-box" *ngIf="activeSection === 'events'">
+      <h2>Event List</h2>
 
-  <!-- ================= CREATE TASK ================= -->
-  <h3>Create Task</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
 
-  <input placeholder="Task Description" [(ngModel)]="newTask.description">
-  <input placeholder="Status" [(ngModel)]="newTask.status">
-  <input placeholder="Assign Staff" [(ngModel)]="newTask.assignedStaff">
+        <tbody>
+          <tr *ngFor="let event of events">
+            <td>{{ event.title }}</td>
+            <td>{{ event.date }}</td>
+            <td>{{ event.location }}</td>
+            <td>
+              <span class="tag" 
+                    [class.initiated]="event.status === 'Initiated'"
+                    [class.completed]="event.status === 'Completed'">
+                {{ event.status }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-secondary" (click)="editEvent(event)">Edit</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <button (click)="createTask()">Create Task</button>
+    <!-- ================= CREATE TASK ================= -->
+    <section class="section-box" *ngIf="activeSection === 'createTask'">
+      <h2>Create Task</h2>
 
-  <!-- ================= TASK LIST ================= -->
-  <h3>Task List</h3>
+      <div class="form-grid">
+        <input placeholder="Task Description" [(ngModel)]="newTask.description">
+        <input placeholder="Status" [(ngModel)]="newTask.status">
+        <input placeholder="Assign Staff ID" [(ngModel)]="newTask.assignedStaff">
+      </div>
 
-  <table>
-    <tr>
-      <th>Description</th>
-      <th>Status</th>
-      <th>Assigned Staff</th>
-    </tr>
+      <button class="btn-primary" (click)="createTask()">Create Task</button>
+    </section>
 
-    <tr *ngFor="let task of tasks">
-      <td>{{ task.description }}</td>
-      <td>{{ task.status }}</td>
-      <td>{{ task.assignedStaff }}</td>
-    </tr>
-  </table>
+    <!-- ================= TASK LIST ================= -->
+    <section class="section-box" *ngIf="activeSection === 'tasks'">
+      <h2>Task List</h2>
 
+      <table>
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Assigned Staff</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let task of tasks">
+            <td>{{ task.description }}</td>
+            <td>{{ task.status }}</td>
+            <td>{{ task.assignedStaff }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
 </div>

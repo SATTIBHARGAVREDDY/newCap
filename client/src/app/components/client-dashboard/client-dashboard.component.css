@@ -1,0 +1,143 @@
+/* MAIN LAYOUT */
+.dashboard-wrapper {
+  display: grid;
+  grid-template-columns: 230px auto;
+  grid-template-rows: 60px auto;
+  height: 100vh;
+  background: #0b0f19;
+  color: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+  grid-column: 1 / -1;
+  background: #131828;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: #111526;
+  padding-top: 20px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 14px 20px;
+  margin: 6px 10px;
+  border-radius: 8px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.sidebar li:hover {
+  background: rgba(0, 217, 255, 0.23);
+}
+
+.sidebar li.active {
+  background: rgba(0, 217, 255, 0.35);
+  font-weight: bold;
+  border-left: 4px solid #00eaff;
+}
+
+/* MAIN CONTENT */
+.dashboard-content {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.dashboard-content h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(20,25,40,0.7);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+thead th {
+  background: #1c2236;
+  padding: 12px;
+  font-size: 15px;
+}
+
+tbody td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+  transition: 0.2s;
+}
+
+/* STATUS TAGS */
+.tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.tag.initiated {
+  background: rgba(0, 174, 255, 0.25);
+  border: 1px solid #00aeff;
+}
+
+.tag.completed {
+  background: rgba(0,255,128,0.25);
+  border: 1px solid #00ff80;
+}
+
+/* FEEDBACK FIELD */
+.feedback-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.feedback-cell input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  background: #121829;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+.feedback-cell button {
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #00eaff, #007bff);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+.feedback-cell button:hover {
+  transform: translateY(-2px);
+}
+
+/* SCROLL BAR */
+.dashboard-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard-content::-webkit-scrollbar-thumb {
+  background: #007bff;
+  border-radius: 4px;
+}

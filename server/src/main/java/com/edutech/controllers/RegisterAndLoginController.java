@@ -1,11 +1,12 @@
 package com.edutech.controllers;
 
 import com.edutech.entities.User;
-import com.edutech.repositories.UserRepository;
+import com.edutech.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -13,31 +14,34 @@ import org.springframework.web.bind.annotation.*;
 public class RegisterAndLoginController {
 
     @Autowired
-    private UserRepository userRepository;
+    private UserService userService;
 
-    @PostMapping("/register")
-    public ResponseEntity<User> registerUser(@RequestBody User user) {
-        return new ResponseEntity<>(userRepository.save(user), HttpStatus.CREATED);
+ @PostMapping("/register")
+public ResponseEntity<?> registerUser(@RequestBody User user) {
+    try {
+        User savedUser = userService.registerUser(user);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedUser);
+
+    } catch (RuntimeException ex) {
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("message", ex.getMessage()));
     }
-
+}
+    // ------------------ LOGIN ------------------
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody User loginRequest) {
 
-        User user = userRepository
-                .findByUsernameAndPassword(
-                        loginRequest.getUsername(),
-                        loginRequest.getPassword()
-                        // loginRequest.getRole()
-                )
-                .orElse(null);
+        User loggedInUser = userService.loginUser(
+                loginRequest.getUsername(),
+                loginRequest.getPassword()
+        );
 
-        if (user == null) {
-            return new ResponseEntity<>(
-                    "Invalid username, password, or role",
-                    HttpStatus.UNAUTHORIZED
-            );
+        if (loggedInUser == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "Invalid username or password"));
         }
 
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(loggedInUser);
     }
 }

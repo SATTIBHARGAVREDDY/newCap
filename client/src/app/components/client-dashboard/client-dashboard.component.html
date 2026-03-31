@@ -1,66 +1,57 @@
-<div class="container">
-  <h2>Client Dashboard</h2>
+<div class="dashboard-wrapper">
 
-  <h3>Events</h3>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <h1>Client Dashboard</h1>
+    <div class="user-info">Welcome Client</div>
+  </header>
 
-  <table>
-    <tr>
-      <th>Title</th>
-      <th>Date</th>
-      <th>Location</th>
-      <th>Description</th>
-      <th>Status</th>
-      <th>Feedback</th>
-    </tr>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <ul>
+      <li class="active">Events</li>
+      <li (click)="logout()">Logout</li>
+    </ul>
+  </aside>
 
-    <tr>
-      <td>LNT Annual Meet</td>
-      <td>2024-08-16 10:53</td>
-      <td>Chennai</td>
-      <td>Annual Summit</td>
-      <td>Initiated</td>
-      <td>
-        <input placeholder="Provide feedback">
-        <button>Submit Feedback</button>
-      </td>
-    </tr>
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-content">
 
-    <tr>
-      <td>Birthday Party</td>
-      <td>2024-08-12 12:00</td>
-      <td>Chennai</td>
-      <td>Birthday Party Arrangement</td>
-      <td>Initiated</td>
-      <td>
-        <input placeholder="Provide feedback">
-        <button>Submit Feedback</button>
-      </td>
-    </tr>
+    <h2>Your Events</h2>
 
-    <tr>
-      <td>My Birthday Party</td>
-      <td>2024-08-12 19:04</td>
-      <td>Chennai</td>
-      <td>Birthday Event</td>
-      <td>Initiated</td>
-      <td>
-        <input placeholder="Provide feedback">
-        <button>Submit Feedback</button>
-      </td>
-    </tr>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Date</th>
+          <th>Location</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Feedback</th>
+        </tr>
+      </thead>
 
-    <tr>
-      <td>Team Get Together</td>
-      <td>2024-08-20 18:30</td>
-      <td>Bengaluru</td>
-      <td>Team Celebration</td>
-      <td>Completed</td>
-      <td>
-        <input placeholder="Provide feedback">
-        <button>Submit Feedback</button>
-      </td>
-    </tr>
+      <tbody>
+        <tr *ngFor="let event of events">
+          <td>{{ event.title }}</td>
+          <td>{{ event.date }}</td>
+          <td>{{ event.location }}</td>
+          <td>{{ event.description }}</td>
 
-  </table>
+          <td>
+            <span class="tag" [class.initiated]="event.status === 'Initiated'"
+                             [class.completed]="event.status === 'Completed'">
+              {{ event.status }}
+            </span>
+          </td>
 
+          <td class="feedback-cell">
+            <input #fb placeholder="Write feedback" />
+            <button (click)="provideFeedback(event.id, fb.value)">Submit</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
 </div>

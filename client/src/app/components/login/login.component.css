@@ -1,0 +1,161 @@
+/* Full screen dark mode */
+.login-wrapper {
+  height: 100vh;
+  background: #0b0f19;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Neon animated glowing circles */
+.glow-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: float 8s infinite ease-in-out alternate;
+}
+
+.glow1 {
+  width: 300px;
+  height: 300px;
+  background: #00eaff;
+  top: -50px;
+  left: -50px;
+}
+
+.glow2 {
+  width: 350px;
+  height: 350px;
+  background: #ff00f7;
+  bottom: 0;
+  right: 0;
+  animation-delay: 1.5s;
+}
+
+.glow3 {
+  width: 250px;
+  height: 250px;
+  background: #007bff;
+  top: 60%;
+  left: 70%;
+  animation-delay: 3s;
+}
+
+@keyframes float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-35px); }
+}
+
+/* Login Card */
+.login-card {
+  width: 380px;
+  padding: 35px;
+  background: rgba(20, 25, 40, 0.85);
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  animation: slideUp 0.8s ease;
+}
+
+/* Title and Subtitle */
+.title {
+  text-align: center;
+  color: #ffffff;
+  font-size: 28px;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.subtitle {
+  text-align: center;
+  color: #ccc;
+  margin-bottom: 25px;
+}
+
+/* Input Group */
+.input-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  color: #b8c1ec;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1.8px solid #555;
+  background: #151a25;
+  color: #e3e6f9;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+input:focus, select:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 8px #00eaff;
+  background: #1b2233;
+}
+
+small {
+  color: #ff4d4d;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Buttons */
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #00eaff, #007bff);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s ease;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+}
+
+.btn-register {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: transparent;
+  color: #00eaff;
+  border: 2px solid #00eaff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-register:hover {
+  background: #00eaff;
+  color: #000;
+  transform: translateY(-2px);
+}
+
+/* Animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
